@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f6f3ec">
+<title>三层户型 · 3D 漫游</title>
+<style>
+  html,body{margin:0;height:100%;background:#f6f3ec;color:#20242a;
+    font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:24px;box-sizing:border-box;z-index:9}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2f6f6b;
+    margin-right:8px;animation:pulse 1s infinite ease-in-out}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div id="loading"><div><span class="dot"></span>正在加载 3D 漫游…</div></div>
+<script>
+(function () {
+  var SRC = "https://cdn.jsdelivr.net/gh/cello22444/house3d@main/app.html";
+  var tries = 0;
+  function load() {
+    tries++;
+    fetch(SRC, { cache: "force-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.text();
+    }).then(function (t) {
+      document.open();
+      document.write(t);
+      document.close();
+    }).catch(function () {
+      if (tries < 3) { setTimeout(load, 700 * tries); return; }
+      var el = document.getElementById("loading");
+      if (el) el.innerHTML = "加载失败，请检查网络后刷新重试";
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
